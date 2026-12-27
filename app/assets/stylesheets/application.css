@@ -32,6 +32,7 @@
 .search-bar input, .search-bar button {
     grid-row: 2;
     width: 100%;
+    min-width: 100px;
 }
 
 
@@ -45,10 +46,21 @@
     height: 100%;
     background-repeat: no-repeat;
     background-size: cover;
+    background-position: center;
     border-radius: 20px;
-    font-size: 40px;
+    font-size: clamp(0.9rem, 2vw, 3rem);
     font-weight: 800;
     color: antiquewhite;
+    min-width: 220px;
+    padding: 10px;
+}
+@media(max-width: 1200px) {
+    .weather-container {
+        grid-column: 2 / 6;
+        font-size: clamp(1rem, 2vw, 3rem);
+        
+        
+    }
 }
 
 .text-stroke-grey {
@@ -69,13 +81,16 @@
 }
 
 .days-container {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
   grid-row: 3;
   justify-self: end;
   gap: 10px;
   background-color: rgb(77, 189, 204);
-  padding: 10px;
+  padding: clamp(0rem, 1vw, 2rem);
   border-radius: 30px;
+  min-width: 80px;
 }
 
 .day-container {
@@ -83,17 +98,48 @@
     border-radius: 20px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    margin-right: 10px;
+    margin-right: clamp(0.5rem, 1vw, 1rem);
     background-color: aliceblue;
     box-shadow: 5px 5px 10px 5px gray;
     font-weight: 800;
+    width: clamp(80px, 100%, 150px);
+    font-size: 1rem;
+    height: 90%;
+    padding-top: 5px;
 
+}
+
+@media (max-width: 600px) {
+    .days-container {
+        width: 80px;
+    }
+    .weather-container div {
+        max-height: 60px;
+    }
+}
+
+@media (max-width: 600px) {
+    .day-container {
+        margin-right: 0;
+        width: 65px;
+        height: 90px;
+        padding-top: 15px;
+        font-size: 0.7rem;
+        
+    }
+    .timezone-text {
+        font-size: 0.65rem;
+    }
 }
 .day-container div {
     grid-column: 1;
+    width: clamp(2rem, 100%, 6rem);
 }
+
 .day-container img {
     grid-column: 2;
+    width: clamp(2rem, 4vw, 4rem);
+   
 }
 .hover-lift {
     transition: transform 0.2s ease;
@@ -101,7 +147,7 @@
 
 .hover-lift:hover {
     transform: translateY(-5px);
-     box-shadow: 5px 5px 10px 5px gray,
+     box-shadow: 
      0 0 5px rgb(0, 255, 128),
         0 0 10px rgb(0, 255, 128),
         0 0 20px rgb(0, 255, 128); 
@@ -109,7 +155,7 @@
 
 .selected {
     transform: translateY(-5px);
-    box-shadow: 5px 5px 10px 5px gray,
+    box-shadow: 
      0 0 5px rgb(0, 255, 128),
         0 0 10px rgb(0, 255, 128),
         0 0 20px rgb(0, 255, 128); 
@@ -118,16 +164,18 @@
 .date-container, .weather-conditions-container,.temperature-container {
     grid-column: 1;
     text-align: center;
+    min-width: 100px;
 }
 .date-container {
     grid-row: 2;
+    
 }
 
 .weather-conditions-container {
     grid-row: 4;
 }
 .weather-conditions-container img {
-    width: ;
+    min-width: 30px;
 }
 .temperature-container {
     grid-row: 3;
@@ -135,7 +183,8 @@
 
 .location-container, .timezone-container {
     grid-column: 2;
-    text-align: center
+    text-align: center;
+    min-width: 100px;
 }
 .location-container {
     grid-row: 2;
@@ -143,5 +192,9 @@
 
 .timezone-container {
     grid-row: 3;
+    min-width: 100px;
+}
+.timezone-text {
+    word-break: break-all;
 }
 

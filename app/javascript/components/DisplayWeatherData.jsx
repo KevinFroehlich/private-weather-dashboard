@@ -1,10 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
-function DisplayWeatherData({ weather }) {
-    let days = weather.days
-    let day = days[0]
-const [ selectedDay, setSelectedDay ] = useState(days[0])
-
-    const inputRef = useRef(null)
+function DisplayWeatherData({ weather, selectedDay, setSelectedDay }) {
+    const days = weather.days
 
     const handleTemp = (temp) => {
         if (temp > 15 ) {
@@ -20,8 +16,8 @@ const [ selectedDay, setSelectedDay ] = useState(days[0])
 
     const handleClick = (day) => {
         setSelectedDay(day)
-        inputRef.current.focus()
     }
+
 
     return (
         <>
@@ -45,7 +41,7 @@ const [ selectedDay, setSelectedDay ] = useState(days[0])
               </div>
            <div className="timezone-container">
                 <div className="text-stroke-grey">Timezone:</div>
-               <div className="text-glow-blue">{weather.timezone}</div>
+               <div className="timezone-text text-glow-blue">{weather.timezone}</div>
            </div>
         </div>
         <div className="days-container">

@@ -6,6 +6,9 @@ export default function Home() {
     const  [ query, setQuery ] = useState("")
     const [ weather, setWeather ] = useState(null)
 
+    let days   
+    const [ selectedDay, setSelectedDay ] = useState({})
+
     const handleInput = (e) => {
         setQuery(e.target.value)
     }
@@ -18,7 +21,13 @@ export default function Home() {
             }
             throw new Error("Network response was not ok.")
         })
-        .then((res) => setWeather(res)), []
+        .then((res) => {
+            days = res.days
+            setWeather(res)
+            setSelectedDay(res.days[0])
+
+        })
+        , []
     }
    return (
     <div className="homepage-container">
@@ -27,7 +36,7 @@ export default function Home() {
             <input type="text" id="search" value={ query } onChange={ handleInput } />
             <button onClick={ handleSubmit }>Search</button>
         </div>
-        { weather &&  <DisplayWeatherData weather={ weather }/>    }
+        { weather &&  <DisplayWeatherData weather={ weather } days={days} selectedDay={ selectedDay } setSelectedDay={ setSelectedDay }/>    }
     </div>
    )
 }
